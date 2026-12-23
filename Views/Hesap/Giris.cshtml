@@ -1,0 +1,78 @@
+
+@model MARASSAGLİK.Models.GirisViewModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-4">
+        <h1 class="fw-bold text-primary">Giriş Yap</h1>
+        <p class="text-muted">Maraş Sağlık hesabınıza giriş yapın.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+
+                    @if (TempData["Mesaj"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Mesaj"]
+                        </div>
+                    }
+
+                    <form asp-controller="Hesap" asp-action="Giris" method="post">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="KullaniciAdi" class="form-label">
+                                Kullanıcı Adı veya E-posta
+                            </label>
+
+                            <input asp-for="KullaniciAdi" class="form-control"
+                                   placeholder="Kullanıcı adınızı veya e-postanızı giriniz" />
+
+                            <span asp-validation-for="KullaniciAdi"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Sifre" class="form-label">Şifre</label>
+
+                            <input asp-for="Sifre" type="password"
+                                   class="form-control" placeholder="Şifrenizi giriniz" />
+
+                            <span asp-validation-for="Sifre"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Giriş Yap
+                        </button>
+
+                    </form>
+
+                    <hr />
+
+                    <p class="text-center mb-0">
+                        Henüz hesabınız yok mu?
+                        <a asp-controller="Hesap" asp-action="Kayit">
+                            Kayıt Ol
+                        </a>
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

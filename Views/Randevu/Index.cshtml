@@ -1,0 +1,88 @@
+
+@model List<MARASSAGLİK.Models.RandevuListeViewModel>
+
+@{
+    ViewData["Title"] = "Randevular";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">Randevular</h1>
+        <p class="text-muted">
+            Oluşturulan randevuların bilgilerini buradan inceleyebilirsiniz.
+        </p>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info text-center">
+            Henüz oluşturulmuş bir randevu bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive shadow-sm">
+            <table class="table table-bordered table-hover text-center align-middle">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>Randevu No</th>
+                        <th>Hasta</th>
+                        <th>Doktor</th>
+                        <th>Oda</th>
+                        <th>Tarih ve Saat</th>
+                        <th>Durum</th>
+                        <th>Açıklama</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var randevu in Model)
+                    {
+                        <tr>
+                            <td>@randevu.RandevuID</td>
+                            <td>@randevu.HastaAdi</td>
+                            <td>@randevu.DoktorAdi</td>
+                            <td>@randevu.OdaNumarasi</td>
+                            <td>@randevu.RandevuTarihiSaat.ToString("dd.MM.yyyy HH:mm")</td>
+
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    @randevu.RandevuDurumu
+                                </span>
+                            </td>
+
+                            <td>@randevu.Aciklama</td>
+
+                            <td>
+                                @if (randevu.RandevuDurumu != "İptal")
+                                {
+                                    <form asp-controller="Randevu"
+                                          asp-action="Iptal"
+                                          asp-route-id="@randevu.RandevuID"
+                                          method="post">
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Bu randevuyu iptal etmek istediğinize emin misiniz?')">
+                                            İptal Et
+                                        </button>
+
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">İptal Edildi</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+</div>

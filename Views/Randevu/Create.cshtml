@@ -1,0 +1,62 @@
+@model MARASSAGLİK.Models.Randevu
+
+@{
+    ViewData["Title"] = "Randevu Al";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">Randevu Al</h1>
+        <p class="text-muted">
+            Size uygun hastane, doktor ve oda bilgilerini seçerek randevunuzu oluşturun.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+
+                    <form asp-controller="Randevu" asp-action="Create" method="post">
+
+                        
+
+                        <div class="mb-3">
+                            <label class="form-label">Doktor</label>
+                            <select asp-for="DoktorID" asp-items="ViewBag.Doktorlar" class="form-select">
+                                <option value="">Doktor seçiniz</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Oda</label>
+                            <select asp-for="OdaID" asp-items="ViewBag.Odalar" class="form-select">
+                                <option value="">Oda seçiniz</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Randevu Tarihi ve Saati</label>
+                            <input asp-for="RandevuTarihiSaat" type="datetime-local" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Açıklama</label>
+                            <textarea asp-for="Aciklama" class="form-control" rows="3"
+                                      placeholder="Varsa açıklamanızı yazınız"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Randevu Oluştur
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

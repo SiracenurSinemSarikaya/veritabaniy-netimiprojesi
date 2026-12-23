@@ -1,0 +1,41 @@
+@model List<MARASSAGLİK.Models.Hastane>
+
+@{
+    ViewData["Title"] = "Hastaneler";
+}
+
+<div class="container mt-5">
+    <h1 class="mb-4">Kahramanmaraş Hastaneleri</h1>
+
+    @if (Model.Count == 0)
+    {
+        <p>Henüz hastane kaydı bulunamadı.</p>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var hastane in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@hastane.HastaneAdi</h5>
+                            <p><strong>İl:</strong> @hastane.Il</p>
+                            <p><strong>İlçe:</strong> @hastane.Ilce</p>
+                            <p><strong>Tür:</strong> @hastane.HastaneTuru</p>
+                            <p><strong>Adres:</strong> @hastane.Adres</p>
+                            <p><strong>Telefon:</strong> @hastane.Telefon</p>
+
+                            @if (!string.IsNullOrEmpty(hastane.Website))
+                            {
+                                <a href="@hastane.Website" target="_blank">
+                                    Hastane Web Sitesi
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,119 @@
+﻿
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Maraş Sağlık</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MARASSAGLİK.styles.css" asp-append-version="true" />
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+            <div class="container">
+
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    MARAŞ SAĞLIK
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                Ana Sayfa
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Hastane" asp-action="Index">
+                                Hastaneler
+                            </a>
+                        </li>
+                        <li class="nav-item">
+    <a class="nav-link" asp-controller="Doktor" asp-action="Index">
+        Doktorlar
+    </a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" asp-controller="Bolum" asp-action="Index">
+        Bölümler
+    </a>
+</li>
+<li class="nav-item">
+    <a class="nav-link text-dark" asp-controller="Recete" asp-action="Index">
+        Reçeteler
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link text-dark" asp-controller="Tahlil" asp-action="Index">
+        Tahlil Sonuçları
+    </a>
+</li>
+<li class="nav-item">
+    <a class="nav-link text-dark" asp-controller="DoktorCalismaSaati" asp-action="Index">
+        Doktor Çalışma Saatleri
+    </a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" asp-controller="Randevu" asp-action="Create">
+        Randevu Al
+    </a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" asp-controller="Randevu" asp-action="Index">
+        Randevular
+    </a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" asp-controller="Hesap" asp-action="Kayit">
+        Kayıt Ol
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" asp-controller="Hesap" asp-action="Giris">
+        Giriş Yap
+    </a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" asp-controller="Hesap" asp-action="Cikis">
+        Çıkış Yap
+    </a>
+</li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="text-center text-muted border-top mt-5 py-4">
+        <div class="container">
+            © 2026 Maraş Sağlık | Kahramanmaraş Hastane Randevu Sistemi
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

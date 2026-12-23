@@ -1,0 +1,63 @@
+
+@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Doktor Çalışma Saatleri";
+    var gunler = new Dictionary<int, string>
+    {
+        { 1, "Pazartesi" },
+        { 2, "Salı" },
+        { 3, "Çarşamba" },
+        { 4, "Perşembe" },
+        { 5, "Cuma" },
+        { 6, "Cumartesi" },
+        { 7, "Pazar" }
+    };
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">Doktor Çalışma Saatleri</h1>
+        <p class="text-muted">Doktorların çalışma günlerini ve saatlerini inceleyebilirsiniz.</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            Henüz çalışma saati kaydı bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover text-center align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Doktor</th>
+                        <th>Gün</th>
+                        <th>Başlangıç Saati</th>
+                        <th>Bitiş Saati</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var saat in Model)
+                    {
+                        <tr>
+                            <td>@saat.DoktorAdi</td>
+                            <td>
+                                @(gunler.ContainsKey((int)saat.GunNo)
+                                    ? gunler[(int)saat.GunNo]
+                                    : "Belirtilmedi")
+                            </td>
+                            <td>@saat.BaslangicSaati</td>
+                            <td>@saat.BitisSaati</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</div>

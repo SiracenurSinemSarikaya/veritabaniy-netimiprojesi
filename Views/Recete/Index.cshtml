@@ -1,0 +1,53 @@
+
+@model List<MARASSAGLİK.Models.Recete>
+
+@{
+    ViewData["Title"] = "Reçeteler";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">Reçeteler</h1>
+        <p class="text-muted">Kayıtlı reçeteleri inceleyebilirsiniz.</p>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info text-center">
+            Henüz kayıtlı reçete bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover text-center align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Reçete No</th>
+                        <th>Randevu No</th>
+                        <th>İlaç Adı</th>
+                        <th>Doz</th>
+                        <th>Kullanım Talimatı</th>
+                        <th>Reçete Tarihi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var recete in Model)
+                    {
+                        <tr>
+                            <td>@recete.ReceteID</td>
+                            <td>@recete.RandevuID</td>
+                            <td>@recete.IlacAdi</td>
+                            <td>@recete.Doz</td>
+                            <td>@recete.KullanimTalimat</td>
+                            <td>@recete.ReceteTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</div>
