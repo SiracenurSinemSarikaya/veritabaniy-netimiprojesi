@@ -1,0 +1,146 @@
+﻿
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Maraş Sağlık</title>
+
+   
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MarasSaglik.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+
+            <div class="container">
+
+                <a class="navbar-brand fw-bold"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Maraş Sağlık
+                </a>
+
+                <div class="navbar-collapse">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Ana Sayfa
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Hastaneler">
+                                Hastaneler
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Doktorlar">
+                                Doktorlar
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/RandevuAl">
+                                Randevu Al
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Randevularim">
+                                Randevularım
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/GirisYap">
+                                Giriş Yap
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/KayitOl">
+                                Kayıt Ol
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+   
+    <main role="main">
+        @RenderBody()
+    </main>
+
+   
+    <footer class="border-top text-muted py-4 mt-4">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <h5 class="fw-bold">Maraş Sağlık</h5>
+
+                    <p>
+                        Kahramanmaraş'taki hastaneleri, doktorları
+                        ve randevu hizmetlerini tek bir platformda buluşturuyoruz.
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <h5 class="fw-bold">Hızlı Bağlantılar</h5>
+
+                    <ul class="list-unstyled">
+
+                        <li>
+                            <a href="/Home/Hastaneler">Hastaneler</a>
+                        </li>
+
+                        <li>
+                            <a href="/Home/Doktorlar">Doktorlar</a>
+                        </li>
+
+                        <li>
+                            <a href="/Home/RandevuAl">Randevu Al</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="text-center">
+                <p class="mb-0">
+                    © 2026 Maraş Sağlık. Tüm hakları saklıdır.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
